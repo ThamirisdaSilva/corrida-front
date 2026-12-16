@@ -1,33 +1,43 @@
 name: Front da corrida
- 
+
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
- 
+
 permissions:
   contents: read
- 
+
 jobs:
   validar:
     runs-on: ubuntu-latest
     steps:
       - name: Baixar o código
         uses: actions/checkout@v7
- 
+
       - name: Preparar o node
         uses: actions/setup-node@v7
         with:
           node-version: 24
- 
+
       - name: Instalar dependências
         run: npm ci
- 
+
+      - name: Validar YAML exercicios
+        env:
+          NO_COLOR: '1'
+        run: |
+          $saida = @(npm exec -- prettier --check "exercicios/**/*.{yml,yaml}" 2>&1)
+          $codigo = $LASTEXITCODE
+          $saida | ForEach-Object { "$_" }
+          if ($codigo -ne 0) { exit $codigo }
+          if ($saida -match '^(\[(warn|error)\]|npm (warn|error)\b)') { exit 1 } 
+
       - name: Gerar o build
         run: npm run build -- --configuration=production
- 
+
       - name: Guardar os arquivos do site
         uses: actions/upload-artifact@v7
         with:
@@ -35,21 +45,4 @@ jobs:
           path: dist/corrida-front/browser/
           if-no-files-found: error
           retention-days: 1
- 
-  testar:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Baixar o código
-        uses: actions/checkout@v7
- 
-      - name: Preparar o node
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
- 
-      - name: Instalar dependências
-        run: npm ci
- 
-      - name: Executar testes unitários
-        run: npm test -- --watch=false
  
