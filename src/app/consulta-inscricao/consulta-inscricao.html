@@ -1,0 +1,36 @@
+<main class="shell">
+  <section class="card" aria-labelledby="titulo">
+    <header>
+      <p class="eyebrow">CORRIDA DE 10 KM</p>
+      <h1 id="titulo">Consultar sua inscrição</h1>
+      <p>Digite o protocolo para ver a situação da sua inscrição.</p>
+    </header>
+
+    <form (ngSubmit)="consultar()">
+      <label for="protocolo">Protocolo da inscrição</label>
+      <div class="fields">
+        <input
+          id="protocolo"
+          name="protocolo"
+          [(ngModel)]="protocolo"
+          aria-describedby="exemplo"
+          autocomplete="off"
+          placeholder="CORRIDA-001"
+        />
+        <button type="submit">Consultar</button>
+      </div>
+      <small id="exemplo">Exemplo de teste: CORRIDA-010</small>
+    </form>
+
+    <div aria-live="polite" aria-atomic="true">
+      @if (resultado(); as inscricao) {
+        <div class="result" [class.pending]="inscricao.situacao === 'Pendente'">
+          <strong>Inscrição {{ inscricao.situacao.toLowerCase() }}</strong>
+          <p>{{ inscricao.modalidade }} | {{ inscricao.protocolo }}</p>
+        </div>
+      } @else if (mensagem()) {
+        <p class="message">{{ mensagem() }}</p>
+      }
+    </div>
+  </section>
+</main>
