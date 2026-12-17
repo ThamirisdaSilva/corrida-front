@@ -6,21 +6,26 @@
       <p>Digite o protocolo para ver a situação da sua inscrição.</p>
     </header>
 
-    <form (ngSubmit)="consultar()">
+    <form (submit)="$event.preventDefault(); consultar(campo.value)">
       <label for="protocolo">Protocolo da inscrição</label>
-      <div class="fields">
-        <input
-          id="protocolo"
-          name="protocolo"
-          [(ngModel)]="protocolo"
-          aria-describedby="exemplo"
-          autocomplete="off"
-          placeholder="CORRIDA-001"
-        />
-        <button type="submit">Consultar</button>
-      </div>
-      <small id="exemplo">Exemplo de teste: CORRIDA-010</small>
+      <input #campo id="protocolo" name="protocolo" placeholder="CORRIDA-001" autocomplete="off" />
+      <button type="submit" [disabled]="carregando()">Consultar</button>
     </form>
+
+    <div aria-live="polite">
+      @if (carregando()) {
+        <p>Consultando inscrição…</p>
+      } @else if (resultado(); as inscricao) {
+        <p>
+          <strong>{{ inscricao.situacao }}</strong>
+        </p>
+
+        <p>Modalidade: {{ inscricao.modalidade }}</p>
+        <p>Protocolo: {{ inscricao.protocolo }}</p>
+      } @else if (mensagem()) {
+        <p>{{ mensagem() }}</p>
+      }
+    </div>
 
     <div aria-live="polite" aria-atomic="true">
       @if (resultado(); as inscricao) {
