@@ -3,4 +3,3 @@ steps:
     run: npm ci
   - name: Gerar build
     run: npm run build -- --configuration=production
-    
