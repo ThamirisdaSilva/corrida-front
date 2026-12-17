@@ -3,7 +3,7 @@
   "version": 1,
   "cli": {
     "packageManager": "npm",
-    "analytics": "5b2a9016-7dab-4b8f-892c-11fec50958f1"
+    "analytics": "d94e30da-fb62-4590-aeed-e941fb65e801"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -89,6 +89,13 @@
             }
           },
           "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "tsconfig.spec.json",
+            "runner": "vitest"
+          }
         }
       }
     }
