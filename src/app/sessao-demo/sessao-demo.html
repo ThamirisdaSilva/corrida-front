@@ -1,0 +1,11 @@
+<section aria-label="Login da corrida">
+  <h2>Login da corrida</h2>
+  <form (submit)="$event.preventDefault(); entrar(codigo.value); codigo.value = ''">
+    <label for="codigo-demo">Código de acesso</label>
+    <input id="codigo-demo" #codigo type="password" autocomplete="off" required />
+    <button type="submit" [disabled]="ocupado()">Entrar</button>
+    <button type="button" [disabled]="ocupado()" (click)="sair()">Sair</button>
+  </form>
+  <p role="status">{{ mensagem() }}</p>
+</section>
+

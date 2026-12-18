@@ -1,4 +1,6 @@
-:host { display: block; }
+:host {
+  display: block;
+}
 .shell {
   min-height: 100vh;
   display: grid;
@@ -16,22 +18,89 @@
 }
 .eyebrow {
   color: #2800d8;
-  font-size: .8rem;
+  font-size: 0.8rem;
   font-weight: 800;
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
 }
-h1 { margin: .35rem 0; font-size: clamp(1.6rem, 4vw, 2.3rem); }
-header p:last-child { margin: .5rem 0 1.5rem; color: #4a4761; }
-label { display: block; margin-bottom: .5rem; font-weight: 700; }
-.fields { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .65rem; }
-input, button { min-height: 2.8rem; border-radius: .65rem; font: inherit; }
-input { width: 100%; border: 1px solid #80779f; padding: .6rem .75rem; }
-button { border: 0; padding: .6rem 1rem; background: #2800d8; color: white; font-weight: 700; cursor: pointer; }
-input:focus-visible, button:focus-visible { outline: 3px solid #542df8; outline-offset: 3px; }
-small { display: block; margin-top: .5rem; color: #4a4761; }
-.result, .message { margin: 1rem 0 0; padding: .9rem; border-radius: .65rem; }
-.result { background: #dff8ef; color: #145440; }
-.result.pending { background: #fff2d7; color: #6c4810; }
-.result p { margin: .35rem 0 0; }
-.message { background: #fce8ed; color: #821638; }
-@media (max-width: 28rem) { .fields { grid-template-columns: 1fr; } }
+
+.formulario {
+  display: flex;
+}
+
+.botao-consultar {
+  margin-left: 10px;
+}
+
+h1 {
+  margin: 0.35rem 0;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+}
+header p:last-child {
+  margin: 0.5rem 0 1.5rem;
+  color: #4a4761;
+}
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.65rem;
+}
+input,
+button {
+  min-height: 2.8rem;
+  border-radius: 0.65rem;
+  font: inherit;
+}
+input {
+  width: 100%;
+  border: 1px solid #80779f;
+  padding: 0.6rem 0.75rem;
+}
+button {
+  border: 0;
+  padding: 0.6rem 1rem;
+  background: #2800d8;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #542df8;
+  outline-offset: 3px;
+}
+small {
+  display: block;
+  margin-top: 0.5rem;
+  color: #4a4761;
+}
+.result,
+.message {
+  margin: 1rem 0 0;
+  padding: 0.9rem;
+  border-radius: 0.65rem;
+}
+.result {
+  background: #dff8ef;
+  color: #145440;
+}
+.result.pending {
+  background: #fff2d7;
+  color: #6c4810;
+}
+.result p {
+  margin: 0.35rem 0 0;
+}
+.message {
+  background: #fce8ed;
+  color: #821638;
+}
+@media (max-width: 28rem) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,41 +1,19 @@
-<main class="shell">
-  <section class="card" aria-labelledby="titulo">
-    <header>
-      <p class="eyebrow">CORRIDA DE 10 KM</p>
-      <h1 id="titulo">Consultar sua inscrição</h1>
-      <p>Digite o protocolo para ver a situação da sua inscrição.</p>
-    </header>
-
-    <form (submit)="$event.preventDefault(); consultar(campo.value)">
-      <label for="protocolo">Protocolo da inscrição</label>
-      <input #campo id="protocolo" name="protocolo" placeholder="CORRIDA-001" autocomplete="off" />
-      <button type="submit" [disabled]="carregando()">Consultar</button>
-    </form>
-
-    <div aria-live="polite">
-      @if (carregando()) {
-        <p>Consultando inscrição…</p>
-      } @else if (resultado(); as inscricao) {
-        <p>
-          <strong>{{ inscricao.situacao }}</strong>
-        </p>
-
-        <p>Modalidade: {{ inscricao.modalidade }}</p>
-        <p>Protocolo: {{ inscricao.protocolo }}</p>
-      } @else if (mensagem()) {
-        <p>{{ mensagem() }}</p>
-      }
-    </div>
-
-    <div aria-live="polite" aria-atomic="true">
-      @if (resultado(); as inscricao) {
-        <div class="result" [class.pending]="inscricao.situacao === 'Pendente'">
-          <strong>Inscrição {{ inscricao.situacao.toLowerCase() }}</strong>
-          <p>{{ inscricao.modalidade }} | {{ inscricao.protocolo }}</p>
-        </div>
-      } @else if (mensagem()) {
-        <p class="message">{{ mensagem() }}</p>
-      }
-    </div>
-  </section>
-</main>
+<section aria-label="Consulta de inscrição">
+  <p>Digite o protocolo para ver a situação da sua inscrição.</p>
+  <form (submit)="$event.preventDefault(); consultar(protocolo.value)">
+    <label for="protocolo-inscricao">Protocolo da inscrição</label>
+    <input id="protocolo-inscricao" #protocolo type="text" placeholder="CORRIDA-001" />
+    <button type="submit" [disabled]="carregando()">Consultar</button>
+  </form>
+  <div role="status">
+    @if (carregando()) {
+      <p>Consultando inscrição…</p>
+    } @else if (mensagem()) {
+      <p>{{ mensagem() }}</p>
+    } @else if (resultado(); as inscricao) {
+      <p>Protocolo: {{ inscricao.protocolo }}</p>
+      <p>Modalidade: {{ inscricao.modalidade }}</p>
+      <p>Situação: <strong>{{ inscricao.situacao }}</strong></p>
+    }
+  </div>
+</section>
